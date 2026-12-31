@@ -4,7 +4,6 @@ const path = require("node:path")
 const root = path.join(__dirname, "..")
 const source = fs.readFileSync(path.join(root, "alien-pet.js"), "utf8")
 const drawingCode = source.split("// ---------- main ----------")[0]
-
 class Color { constructor(hex) { this.hex = hex } }
 class Size { constructor(width, height) { this.width = width; this.height = height } }
 class Rect { constructor(x, y, width, height) { Object.assign(this, { x, y, width, height }) } }
