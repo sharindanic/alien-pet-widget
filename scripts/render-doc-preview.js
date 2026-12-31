@@ -1,7 +1,6 @@
 // Reuse the widget's drawing code so the README illustration matches its pixel art.
 const fs = require("node:fs")
 const path = require("node:path")
-
 const root = path.join(__dirname, "..")
 const source = fs.readFileSync(path.join(root, "alien-pet.js"), "utf8")
 const drawingCode = source.split("// ---------- main ----------")[0]
