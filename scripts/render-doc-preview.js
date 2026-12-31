@@ -14,6 +14,7 @@ class DrawContext {
   getImage() { return this.pixels }
 }
 
+
 const { drawAlien, MOODS, SKINS } = new Function(
   "Color", "Size", "Rect", "DrawContext", "FileManager",
   `${drawingCode}\nreturn { drawAlien, MOODS, SKINS }`,
@@ -22,6 +23,7 @@ const { drawAlien, MOODS, SKINS } = new Function(
 function escape(text) {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;")
 }
+
 function sprite(state) {
   const pixels = drawAlien(MOODS.happy, state, "happy", null)
   const byColor = new Map()
@@ -39,6 +41,7 @@ const variants = [
   { skin: "blue", accessory: "crown", name: "Moon blue", detail: "Crown accessory" },
 ]
 
+
 const cards = variants.map((variant, index) => {
   const x = 30 + index * 290
   const { background, body } = SKINS[variant.skin]
@@ -53,6 +56,7 @@ const cards = variants.map((variant, index) => {
   <text x="${x + 22}" y="318" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="15" font-weight="700">${escape(variant.name)}</text>
   <text x="${x + 237}" y="318" fill="#B9CBBE" text-anchor="end" font-family="Arial,sans-serif" font-size="11">${escape(variant.detail)}</text>`
 }).join("\n")
+
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370" role="img" aria-label="Illustrated previews of Classic green, Nebula pink with bow, and Moon blue with crown">
 <rect width="900" height="370" fill="#09130E"/>
