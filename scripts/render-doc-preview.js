@@ -22,7 +22,6 @@ const { drawAlien, MOODS, SKINS } = new Function(
 function escape(text) {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;")
 }
-
 function sprite(state) {
   const pixels = drawAlien(MOODS.happy, state, "happy", null)
   const byColor = new Map()
